@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff0f6;
+      color: #333;
+    }
+    header {
+      background-color: #ff69b4;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s, background-color 0.3s;
+      padding: 5px 10px;
+      border-radius: 5px;
+      outline: none ;
+      box-shadow: none ;
+      user-select: none;
+    }
+    nav a:focus,
+    nav a:active {
+      outline: none ;
+      box-shadow: none ;
+      background: none;
+    }
+    main {
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .box {
+      background-color: #ffe6f0;
+      padding: 20px;
+      width: 500px;
+      border-radius: 12px;
+      text-align: left;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .box p {
+      margin: 12px 0;
+      font-size: 16px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    .picture {
+      margin-bottom: 20px;
+    }
+    .picture img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border: 2px solid #ff69b4;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      justify-items: center;
+    }
+    .gallery-item {
+      text-align: center;
+    }
+    .gallery img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #ffb6c1;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .gallery-caption {
+      grid-column: span 3;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .gallery-caption p {
+      font-weight: bold;
+      color: #ff69b4;
+      font-size: 18px;
+    }
+
+    .header2 {
+      background-color: #f8c8dc;
+      color: black;
+      padding: 25px;
+      text-align: center;
+    }
+    .header2 h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .header2 p {
+      margin: 5px 0 0 0;
+      font-size: 16px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .menu {
+      flex: 20%;
+      background-color: #f1f1f1;
+      padding: 15px;
+    }
+    .menu ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    .menu ul li {
+      margin-bottom: 10px;
+    }
+    .menu ul li button {
+      width: 100%;
+      padding: 10px;
+      background-color: #e0e0e0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .menu ul li button:hover {
+      background-color: #f8c8dc;
+    }
+    .main2 {
+      flex: 60%;
+      background-color: #ffffff;
+      padding: 15px;
+    }
+    .main2 section {
+      display: none;
+    }
+    .main2 section.active {
+      display: block;
+    }
+    .main2 h1 {
+      color: #d36c92;
+      font-size: 24px;
+      border-bottom: 2px solid #d36c92;
+      padding-bottom: 5px;
+    }
+    .right {
+      flex: 20%;
+      background-color: #f1f1f1;
+      padding: 15px;
+    }
+    .footer2 {
+      background-color: #f8c8dc;
+      color: black;
+      text-align: center;
+      padding: 10px;
+      margin-top: auto;
+      font-weight: bold;
+    }
+    h2 {
+      color: #d36c92;
+      font-size: 20px;
+    }
+
+.row {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+@media screen and (max-width: 1024px) {
+  .row {
+    flex-wrap: nowrap;
+  }
+  .menu { flex: 25%; }
+  .main2 { flex: 50%; }
+  .right { flex: 25%; }
+}
+
+@media screen and (max-width: 600px) {
+  .menu, .main2, .right {
+    flex: 100%;
+    order: unset;
+  }
+  .header2 h1 {
+    font-size: 24px;
+  }
+  .header2 p, p {
+    font-size: 14px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Website</h1>
+    <nav>
+      <a onclick="showPage('home')">Home</a> 
+      <a onclick="showPage('profile')">Profile</a> 
+      <a onclick="showPage('about')">About</a> 
+      <a onclick="showPage('gallery')">Gallery</a> 
+      <a onclick="showPage('portfolio')">Portfolio</a> 
+    </nav>
+  </header>
+
+              <!-- Home -->
+  <main>
+    <section id="home" class="active">
+      <h2>Welcome to My Homepage</h2>
+      <p>This is the homepage of my personal website. Here are some of my favorite pictures:</p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="images/blog-intro.jpg" alt="Photo 1">
+        </div>
+        <div class="gallery-item">
+          <img src="images/birthday2.jpeg" alt="Photo 2">
+        </div>
+        <div class="gallery-item">
+          <img src="images/norte1.jpg" alt="Photo 3">
+        </div>
+      </div>
+    </section>
+
+               <!-- Profile -->
+    <section id="profile">
+      <h2>My Profile</h2>
+      <div class="picture">
+        <img src="images/profile.jpg" alt="Profile Picture">
+      </div>
+      <div class="container">
+        <div class="box">
+          <p><b>Fullname:</b> Reina Grace N. Canaoay </p>
+          <p><b>Birthday:</b> April 19, 2006 </p>
+          <p><b>Age:</b> 19 </p>
+          <p><b>Address:</b> Nalvo, Sta Maria Ilocos Sur</p>
+          <p><b>Contact No.:</b> 09053103952 </p>
+          <p><b>Email:</b> canaoayreinagrace@gmail.com</p>
+          <p><b>Father’s Name:</b> Henry C. Canaoay </p>
+          <p><b>Mother’s Name:</b> Rowena N. Canaoay </p>
+          <p><b>Nationality:</b> Filipino </p>
+        </div>
+      </div>
+    </section>
+
+                        <!-- About -->
+    <section id="about">
+      <h2>Get to know me More</h2>
+      <div class="container">
+        <div class="box">
+           <p>I am Reina Grace Nepomuceno Canaoay, a teenager who is trying to figure out what life really meant. I see myself as an ambivert because I can easily adapt to being social and outgoing, but I also enjoy having time for myself.</p>
+          <p>I try to avoid negativity and drama, as I prefer peace and balance in my environment. Being a soft-hearted person, I naturally have a big love for animals, especially cats and dogs, and I feel a strong connection to aspins and puspins.</p>
+          <p>When it comes to my studies, I consider myself dedicated and eager to explore new ideas. I always aim for neatness and consistency in the things I do, which helps me stay organized not just in schoolwork but also in handling bigger tasks.</p>
+          <p>Outside academics, I am passionate about digital content creation, particularly about pets, since it allows me to express both my creativity and my love for animals. I believe this reflects who I am as a person, someone who values simplicity, compassion, and meaningful connections, whether with people or with the things I truly care about.</p>
+        </div>
+      </div>
+    </section>
+
+                 <!-- Gallery -->
+    <section id="gallery">
+      <h2>My Gallery</h2>
+      <div class="gallery">
+       <div class="gallery-caption">
+          <p>Favorite Close-Up Pictures</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/favorite1.jpg" alt="Favorite 1">
+        </div>
+        <div class="gallery-item">
+          <img src="images/favorite2.jpg" alt="Favorite 2">
+        </div>
+        <div class="gallery-item">
+          <img src="images/favorite3.jpg" alt="Favorite 3">
+        </div>
+
+        <div class="gallery-caption">
+          <p>Birthday Pics</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/birthday1.jpeg" alt="Birthday 1">
+        </div>
+        <div class="gallery-item">
+          <img src="images/birthday2.jpeg" alt="Birthday 2">
+        </div>
+        <div class="gallery-item">
+          <img src="images/birthday3.jpeg" alt="Birthday 3">
+        </div>
+
+        <div class="gallery-caption">
+          <p>Ilocos Norte Pics</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/norte1.jpg" alt="Norte 1">
+        </div>
+        <div class="gallery-item">
+          <img src="images/norte2.jpg" alt="Norte 2">
+        </div>
+        <div class="gallery-item">
+          <img src="images/norte3.jpg" alt="Norte 3">
+        </div>
+      </div>
+    </section>
+
+            <!-- Portfolio -->
+    <section id="portfolio">
+      <div class="header2">
+        <h1>My Personal Information Page</h1>
+        <p>Personal Portfolio of Reina Grace</p>
+      </div>
+
+      <div class="row">
+        <div class="menu">
+          <ul>
+            <li><button onclick="showSection('about2')">About Me</button></li>
+            <li><button onclick="showSection('hobbies')">Hobbies</button></li>
+            <li><button onclick="showSection('skills')">Skills</button></li>
+            <li><button onclick="showSection('education')">Education</button></li>
+            <li><button onclick="showSection('contact')">Contact</button></li>
+          </ul>
+        </div>
+
+        <div class="main2">
+          <section id="about2" class="active">
+            <h1>About Me</h1>
+            <p>Hello! I am <b>Reina Grace</b>, 19 years old from Ilocos Sur.  
+            I’m an ambivert, soft-hearted, and I love both cats and dogs.</p>
+          </section>
+
+          <section id="hobbies">
+            <h1>Hobbies</h1>
+            <p>Reading, listening to music, taking care of pets.</p>
+          </section>
+
+          <section id="skills">
+            <h1>Skills</h1>
+            <p> Editing and Writing Stories </p>
+          </section>
+
+          <section id="education">
+            <h1>Education</h1>
+            <p><b>Elementary:</b> Nalvo Elementary School, 2017</p>
+            <p><b>High School:</b> Santa Maria National High School, 2021 </p>
+            <p><b>Senior High School:</b> General Academic Strand-SMNHS, 2023</p>
+            <p><b>College:</b> Ilocos Sur Polytechnic State College, BS in Information Systems</p>
+          </section>
+
+          <section id="contact">
+            <h1>Contact</h1>
+            <p>Email: canaoayreinagrace@gmail.com</p>
+            <p>Facebook: Reina Grace Nepomuceno Canaoay</p>
+            <p>Phone: 0953-035-9999</p>
+          </section>
+        </div>
+
+        <div class="right">
+          <h2>Quick Access</h2>
+          <p><b>Name:</b> Reina Grace Canaoay</p>
+          <p><b>Course:</b> BS in Information Systems</p>
+          <p><b>Email:</b> canaoayreinagrace@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="footer2">
+        <p>Created by Reina Grace Canaoay © 2025</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll("main > section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    function showSection(sectionId) {
+      document.querySelectorAll('.main2 section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
